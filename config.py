@@ -23,6 +23,7 @@ class Config:
     
     # Sync Configuration
     USER_NAME: str = os.getenv('USER_NAME', 'you')
+    SW_CSV_NAME: str = os.getenv('SW_CSV_NAME', '')  # your exact column header in Splitwise CSV exports
     SYNC_DAYS: int = int(os.getenv('SYNC_DAYS', '15'))  # Default to 15 days for GitHub Actions
     POLL_INTERVAL: int = int(os.getenv('POLL_INTERVAL', '15'))  # minutes
     ALLOW_DUPLICATES: bool = os.getenv('ALLOW_DUPLICATES', 'false').lower() == 'true'

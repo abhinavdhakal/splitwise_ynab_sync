@@ -99,6 +99,26 @@ python main.py                   # run continuously (every 15 min)
 
 ---
 
+## CSV import (no Splitwise API access needed)
+
+Splitwise now requires an active Splitwise Pro subscription for API access. If you don't have one, `csv_import.py` reads Splitwise's manual CSV export instead and syncs it to YNAB the same way.
+
+Splitwise has no single "export all" button, so if your expenses span multiple groups or friends, export each one separately:
+
+1. Open the group (or friend) on the Splitwise website
+2. Click the gear icon → **Export as spreadsheet**
+3. Repeat for every group/friend you want synced
+
+Then set `SW_CSV_NAME` in your `.env` to your exact column header in the CSV (usually your full name, e.g. `SW_CSV_NAME="Abhinav Dhakal"`), and run:
+
+```bash
+python csv_import.py group1.csv group2.csv friend1.csv
+```
+
+This is a manual, on-demand replacement for the GitHub Actions automation — there's no way to script the CSV export itself, so you re-run this whenever you want to catch up. Duplicate detection works the same way as the live sync (via YNAB `import_id`), so re-running with overlapping files or re-exported files won't create extra transactions.
+
+---
+
 ## Configuration
 
 | Variable | Default | Description |
